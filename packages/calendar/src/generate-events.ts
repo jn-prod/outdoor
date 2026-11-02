@@ -1,11 +1,19 @@
-import 'dotenv/config';
+import { config as loadEnv } from 'dotenv';
 import { count, createClient, find } from 'repository';
 import { normalizeEvents, type RawCalendarEvent } from './normalize-events';
 import { evaluateBuildGuard } from './build-guard';
 import { mkdirSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 
-const db = createClient(process.env.SUPABASE_URL as string, process.env.SUPABASE_PUBLISHABLE_KEY as string);
+// Le .env vit à la racine du dépôt ; pnpm lance ce script depuis packages/calendar.
+loadEnv({ path: join(__dirname, '..', '..', '..', '.env') });
+
+const url = process.env.SUPABASE_URL;
+const key = process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.SUPABASE_KEY;
+if (!url || !key || !process.env.SUPABASE_TABLE) {
+  throw new Error('SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY (ou SUPABASE_KEY) et SUPABASE_TABLE sont requis.');
+}
+const db = createClient(url, key);
 
 const parisDate = (date: Date): string =>
   new Intl.DateTimeFormat('en-CA', {
