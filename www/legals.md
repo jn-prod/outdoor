@@ -7,7 +7,7 @@ description: "Mentions légales, politique de confidentialité et gestion des co
 
 # Mentions légales et politique de confidentialité
 
-_Dernière mise à jour : 2026-09-18_
+_Dernière mise à jour : 2026-11-02_
 
 ## 1. Éditeur du site {#section-editeur}
 
@@ -24,7 +24,7 @@ Le site est généré à partir de fichiers statiques et servi via une infrastru
 - **Hébergement statique** : GitHub Pages — _GitHub, Inc._, 88 Colin P. Kelly Jr Street, San Francisco, CA 94107, USA. Voir leur [politique de confidentialité](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
 - **CDN et distribution** : Cloudflare — _Cloudflare, Inc._, 101 Townsend Street, San Francisco, CA 94107, USA. Voir leur [politique de confidentialité](https://www.cloudflare.com/privacypolicy/).
 - **Base de données et fonctions edge** : Supabase — _Supabase Inc._, San Francisco, USA. Le projet est hébergé en Europe (région `eu-west-1`). Voir leur [politique de confidentialité](https://supabase.com/privacy).
-- **Notification interne de modération** : Telegram — _Telegram FZ-LLC_, Émirats Arabes Unis. Utilisé pour notifier l'éditeur lors de chaque nouvelle publication via le formulaire (finalité de modération).
+- **Notification interne de modération** : GitHub — _GitHub, Inc._, USA. Chaque nouvelle publication via le formulaire ouvre une fiche dans un dépôt privé de l'éditeur (finalité de modération). Elle reprend les informations publiées, sans l'email ni le téléphone de contact.
 
 Les transferts hors Union européenne reposent sur les mécanismes prévus par le RGPD (clauses contractuelles types, Data Privacy Framework).
 
@@ -47,7 +47,7 @@ Les transferts hors Union européenne reposent sur les mécanismes prévus par l
 ### 4.2 Destinataires {#section-destinataires}
 
 - Le **public** (les informations soumises via le formulaire du calendrier sont destinées à être publiées sur le site).
-- L'**éditeur du site**, à des fins de modération, via une notification Telegram interne.
+- L'**éditeur du site**, à des fins de modération, via une notification interne dans un dépôt GitHub privé.
 - **Kit** (ConvertKit, LLC — États-Unis), sous-traitant qui héberge la liste d'abonnés et achemine les emails, **uniquement si vous vous inscrivez à la newsletter**. Transfert hors UE encadré par les clauses contractuelles types. Vous pouvez vous désabonner à tout moment via le lien présent dans chaque email.
 
 Aucun autre destinataire n'a accès aux données.
