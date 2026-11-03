@@ -12,7 +12,10 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     environment: github-pages
+    permissions:
+      contents: write
 
     steps:
       - uses: actions/checkout@v7
@@ -60,6 +63,12 @@ jobs:
 
       - name: Validate generated site
         run: pnpm validate:html && pnpm validate:site
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: E2E et accessibilité
+        run: pnpm test:e2e
 
       # force_orphan : gh-pages ne garde que le build courant. Chaque build contient les
       # contacts des organisateurs ; un historique les conserverait au-delà de la purge

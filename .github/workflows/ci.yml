@@ -1,0 +1,52 @@
+name: Contrôles
+
+# Contrôles d'une pull request : l'automerge de Renovate exige au moins un check. Sans
+# secret, pour rester valable sur une PR de fork ou de Dependabot : le site est construit
+# avec les événements de test de `build:e2e`.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  controles:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Use ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '4.0.9'
+          bundler-cache: true
+
+      - uses: pnpm/action-setup@v6
+        name: Install
+        with:
+          cache: true
+
+      - name: Use Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24.x'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install ruby dependencies
+        run: pnpm --filter=www install:jekyll
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Test
+        run: pnpm test
+
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: E2E et accessibilité
+        run: pnpm test:e2e
