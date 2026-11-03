@@ -1,7 +1,7 @@
 name: Brief La Sortie
 
 # Matière calendrier d'une édition, sans VPS. Seul le 15 de chaque mois, pour l'édition du
-# mois suivant (du 1er au 1er + 35 jours, programme La Sortie de corp-ai/AGENTS.md), ou
+# mois suivant (du 1er au 1er + 35 jours, programme La Sortie dans alfred/AGENTS.md), ou
 # depuis l'onglet Actions (ou l'app GitHub) avec une autre fenêtre. Le workflow lance
 # `pnpm newsletter:new`, vérifie la confidentialité puis commite le brief dans www/_drafts
 # (non publié).

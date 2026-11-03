@@ -18,7 +18,7 @@ Ces fichiers contiennent les conventions de code, la structure des fichiers, et 
 - **Packages** : TypeScript exécuté par `ts-node` — `packages/calendar`, `packages/repository`, `packages/type`
 - **Monorepo** : pnpm workspaces (`packages/*`, `configs/*`, `www`) — pas de Turborepo
 - **Données** : Supabase (table `events`, RLS strict). Les soumissions publiques passent par le formulaire `/calendrier/ajouter.html`, puis par l'Edge Function `submit-event` qui valide et limite les requêtes avant l'écriture.
-- **Modération** : a posteriori, une issue `moderation` par soumission sur corp-ai (workflow Modération, toutes les 3 h) ; les events sont `active=true` par défaut et masquables via `active=false` dans le dashboard.
+- **Modération** : a posteriori, une issue `moderation` par soumission sur alfred (workflow Modération, toutes les 3 h) ; les events sont `active=true` par défaut et masquables via `active=false` dans le dashboard.
 - **CSS** : convention BEM stricte (`.block__element--modifier`), Flexbox natif, tout dans `www/assets/css/main.css`
 - **HTML** : HTML sémantique, `<details>/<summary>` pour les accordéons — pas de JS pour le toggle
 - **JS** : ES modules natifs (`<script type="module">`), filtrage des événements par attribut `hidden`
@@ -50,9 +50,9 @@ La CI lance `pnpm lint` avant chaque déploiement : un échec bloque la mise en 
 ## Gouvernance
 
 Ce repo appartient à Nicolas Jouanno ; son agent s'appelle Alfred. La gouvernance transverse
-(profil, mémoire, état des projets et règles) vit dans le dépôt privé `corp-ai`, hors de ce
+(profil, mémoire, état des projets et règles) vit dans le dépôt privé `alfred`, hors de ce
 dépôt public.
 
-Dans l'espace de travail local standard, lire `../corp-ai/AGENTS.md`. En cas de conflit, ses
-règles prévalent. Si `corp-ai` n'est pas accessible, signaler l'absence de contexte à Nicolas
+Dans l'espace de travail local standard, lire `../alfred/AGENTS.md`. En cas de conflit, ses
+règles prévalent. Si `alfred` n'est pas accessible, signaler l'absence de contexte à Nicolas
 plutôt que d'improviser une doctrine locale.

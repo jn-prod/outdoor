@@ -33,7 +33,7 @@ Le dossier `migrations/` contient l'historique déjà public. Les nouveaux chang
 - `submit-event` : endpoint public contrôlé, validation stricte, limitation de débit persistante et insertion serveur.
 - `calendar-supply` : lecture de l'offre du calendrier pour la collecte analytics (`VTT_CALENDAR_ANALYTICS_TOKEN`).
 
-La notification de modération n'est plus une Edge Function : le workflow Modération de corp-ai relève les soumissions toutes les 3 h avec la clé publishable et ouvre une issue GitHub par rando (migration `20261102_drop_notify_new_event.sql`).
+La notification de modération n'est plus une Edge Function : le workflow Modération d'alfred relève les soumissions toutes les 3 h avec la clé publishable et ouvre une issue GitHub par rando (migration `20261102_drop_notify_new_event.sql`).
 
 `submit-event` utilise la clé secrète moderne nommée `submit_event`, fournie automatiquement dans `SUPABASE_SECRET_KEYS`. La table `event_submission_attempts` stocke uniquement une empreinte HMAC pendant environ 24 heures, avec RLS active et aucun droit `anon` ou `authenticated`. Une tâche `pg_cron` exécutée chaque minute supprime les lignes de plus de 24 heures ; la fonction conserve aussi une purge opportuniste. Le seuil est de 5 tentatives par fenêtre glissante de 15 minutes et par empreinte.
 
