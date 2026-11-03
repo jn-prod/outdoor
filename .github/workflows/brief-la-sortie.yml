@@ -7,7 +7,6 @@ name: Brief La Sortie
 # (non publié).
 on:
   schedule:
-    # 19:15 UTC : hors fenêtre protégée en heure d'hiver comme d'été.
     - cron: '15 19 15 * *'
   workflow_dispatch:
     inputs:
@@ -24,7 +23,7 @@ on:
         type: boolean
         default: false
       maintenant:
-        description: 'Commiter sans attendre la fin de la fenêtre protégée (férié, congé : équivaut à --no-verify)'
+        description: 'Commiter sans attendre le prochain créneau'
         type: boolean
         default: false
 
@@ -36,8 +35,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Pendant la fenêtre protégée, le brief attend le prochain créneau (13:00 ou 20:00, heure
-  # de Paris) au lieu d'échouer : on peut le lancer à toute heure, depuis le téléphone.
+  # Le brief attend le prochain créneau au lieu d'échouer : on peut le lancer à toute heure,
+  # depuis le téléphone.
   creneau:
     if: ${{ !inputs.maintenant }}
     runs-on: ubuntu-24.04
@@ -49,6 +48,8 @@ jobs:
           sparse-checkout-cone-mode: false
 
       - name: Attendre le prochain créneau
+        env:
+          CRENEAUX: ${{ secrets.CRENEAUX }}
         run: bash scripts/attendre-creneau.sh
 
   brief:
@@ -63,6 +64,8 @@ jobs:
       # Reliquat : une attente est plafonnée à 350 min, sous la limite de 6 h d'un job.
       - name: Attendre le prochain créneau
         if: ${{ !inputs.maintenant }}
+        env:
+          CRENEAUX: ${{ secrets.CRENEAUX }}
         run: bash scripts/attendre-creneau.sh
 
       - uses: pnpm/action-setup@v6
