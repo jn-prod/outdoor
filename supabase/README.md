@@ -28,6 +28,36 @@ Le dossier `migrations/` contient l'historique déjà public. Les nouveaux chang
 3. Vérifier la version et les secrets de l'Edge Function sans exposer leur valeur.
 4. Tester CORS, validation, limitation de débit et absence d'écriture anonyme directe.
 
+## Restauration
+
+Sauvegarde quotidienne chiffrée : workflow `supabase-backup.yml`, artefact conservé 90 jours. Procédure testée à blanc le 2026-11-03 sur une instance vide : 393 lignes sur 393, aucun écart de champ.
+
+Le dump contient les contacts des organisateurs : travailler dans un dossier hors du dépôt, et le supprimer à la fin.
+
+1. Télécharger le dernier artefact :
+
+   ```sh
+   gh run list -R jn-prod/www-vtt-bzh --workflow supabase-backup.yml --limit 1
+   gh run download <id> -R jn-prod/www-vtt-bzh -D <dossier>
+   ```
+
+2. Dans le dossier de l'artefact, déchiffrer avec `BACKUPS_PASSPHRASE` et contrôler l'intégrité :
+
+   ```sh
+   for f in *.enc; do
+     openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in "$f" -out "${f%.enc}" -pass env:BACKUPS_PASSPHRASE
+   done
+   sha256sum -c checksums.sha256
+   ```
+
+3. Générer le SQL, depuis la racine du dépôt : `node scripts/restore-supabase.mjs <dossier de l'artefact> <dossier>/restore.sql`.
+4. Exécuter `restore.sql` dans le SQL Editor d'un projet vide. Il échoue si les tables existent déjà : il n'écrase rien.
+5. Recréer ce que le dump ne contient pas :
+   - la clé primaire : `alter table public.events add primary key (id);` (de même pour `event_submission_attempts`, recréée vide) ;
+   - la RLS et ses policies, les index et les contraintes : le dump n'a que les colonnes, et `migrations/` est un historique, pas l'état de production ;
+   - les Edge Functions et leurs secrets.
+6. Supprimer le dossier de travail.
+
 ## Edge functions
 
 - `submit-event` : endpoint public contrôlé, validation stricte, limitation de débit persistante et insertion serveur.
