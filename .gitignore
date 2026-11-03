@@ -63,3 +63,6 @@ www/_data/events.json
 
 # Dernière édition de La Sortie (extraite du RSS au build)
 www/_data/newsletters/latest.json
+
+# Rapports locaux de pnpm calendar:health (internes, non publics)
+logs/
