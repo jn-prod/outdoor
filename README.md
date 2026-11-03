@@ -93,8 +93,8 @@ pnpm install
 
 Le workflow de publication conserve la production précédente dès qu'un contrôle échoue.
 
-Les parcours Playwright et contrôles Axe ne tournent pas en CI : ils se lancent en local avec
-`pnpm test:e2e` (ou `pnpm check`) avant de pousser. Ils ne lisent pas Supabase : la commande construit
+Les parcours Playwright et contrôles Axe tournent sur chaque pull request et avant chaque déploiement,
+et se lancent en local avec `pnpm test:e2e` (ou `pnpm check`). Ils ne lisent pas Supabase : la commande construit
 `www/_site-e2e/` avec 41 événements fictifs, puis restaure l’artefact réel.
 
 ### `github-pages.yml` — Déploiement (push `main` ou manuel)

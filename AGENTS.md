@@ -19,7 +19,7 @@ Ces fichiers contiennent les conventions de code, la structure des fichiers, et 
 - **Monorepo** : pnpm workspaces (`packages/*`, `configs/*`, `www`) — pas de Turborepo
 - **Données** : Supabase (table `events`, RLS strict). Les soumissions publiques passent par le formulaire `/calendrier/ajouter.html`, puis par l'Edge Function `submit-event` qui valide et limite les requêtes avant l'écriture.
 - **Modération** : a posteriori, une issue `moderation` par soumission sur alfred (workflow Modération, toutes les 3 h) ; les events sont `active=true` par défaut et masquables via `active=false` dans le dashboard.
-- **CSS** : convention BEM stricte (`.block__element--modifier`), Flexbox natif, tout dans `www/assets/css/main.css`
+- **CSS** : tout dans `www/assets/css/main.css`
 - **HTML** : HTML sémantique, `<details>/<summary>` pour les accordéons — pas de JS pour le toggle
 - **JS** : ES modules natifs (`<script type="module">`), filtrage des événements par attribut `hidden`
 
@@ -31,7 +31,7 @@ Les trois outils de lint sont centralisés à la racine et s'exécutent via `pnp
 
 | Outil     | Périmètre         | Config              |
 | --------- | ----------------- | ------------------- |
-| ESLint 9  | `*.ts`, `*.js`    | `eslint.config.mjs` |
+| ESLint 10 | `*.ts`, `*.js`    | `eslint.config.mjs` |
 | Stylelint | `*.css`           | `.stylelintrc.json` |
 | Prettier  | tous les fichiers | `.prettierrc.js`    |
 
@@ -45,7 +45,6 @@ La CI lance `pnpm lint` avant chaque déploiement : un échec bloque la mise en 
 - Ne pas introduire de bundler côté site (Webpack, Vite…)
 - Ne pas utiliser de classes utilitaires inline — tout CSS passe par `www/assets/css/main.css`
 - Ne pas publier de packages npm — ce projet est un site personnel, pas une librairie
-- Ne pas modifier `.eslintrc.js` — ce fichier n'existe plus, la config ESLint est dans `eslint.config.mjs`
 
 ## Gouvernance
 
@@ -56,3 +55,6 @@ dépôt public.
 Dans l'espace de travail local standard, lire `../alfred/AGENTS.md`. En cas de conflit, ses
 règles prévalent. Si `alfred` n'est pas accessible, signaler l'absence de contexte à Nicolas
 plutôt que d'improviser une doctrine locale.
+
+Règles d'interface communes aux deux sites (BEM, Flexbox, accessibilité, contrôles) :
+`../alfred/skills/frontend/SKILL.md`.
