@@ -39,7 +39,7 @@ jobs:
   # depuis le téléphone.
   creneau:
     if: ${{ !inputs.maintenant }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -55,7 +55,7 @@ jobs:
   brief:
     needs: creneau
     if: ${{ !failure() && !cancelled() }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 360
     environment: github-pages
     steps:
@@ -76,7 +76,7 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
-          node-version: '24.x'
+          node-version: '26.x'
           cache: 'pnpm'
 
       - name: Install dependencies
