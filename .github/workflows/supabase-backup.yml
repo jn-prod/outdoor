@@ -13,7 +13,7 @@ on:
 
 jobs:
   dump:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     environment: cron
     permissions:
@@ -25,7 +25,7 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
-          node-version: '24.x'
+          node-version: '26.x'
 
       - name: Run Supabase dump
         env:
