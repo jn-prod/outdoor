@@ -61,7 +61,6 @@ Le dump contient les contacts des organisateurs : travailler dans un dossier hor
 ## Edge functions
 
 - `submit-event` : endpoint public contrôlé, validation stricte, limitation de débit persistante et insertion serveur.
-- `calendar-supply` : lecture de l'offre du calendrier pour la collecte analytics (`VTT_CALENDAR_ANALYTICS_TOKEN`).
 
 La notification de modération n'est plus une Edge Function : le workflow Modération d'alfred relève les soumissions toutes les 3 h avec la clé publishable et ouvre une issue GitHub par rando (migration `20261102_drop_notify_new_event.sql`).
 
