@@ -1,6 +1,6 @@
 # Schéma d'événement v0.1.0 — choix
 
-*Schéma extrait des sorties réelles du prototype, pas spécifié avant. Fichier : `schemas/event.schema.json` ; exemples réels validés : `examples/` ; rapport de test : `docs/test-prototype-2026-12-30.md`.*
+*Schéma extrait des sorties réelles du prototype, pas spécifié avant. Réponse complète : `schemas/event.schema.json` ; fixtures d'événements isolés : `schemas/event-fixtures.schema.json` ; exemples : `examples/` ; rapport de test : `docs/test-prototype-2026-12-30.md`.*
 
 État expérimental : la précision de la procédure est prouvée hors saison, la couverture en saison reste à prouver par un retest au printemps 2027. Critère d'arrêt : couverture < 50 % en saison ⇒ domaine arrêté ou réduit.
 
@@ -21,6 +21,6 @@
 ## Exemples
 
 - `examples/reponse-vannes-fevrier-2027.json` — réponse complète de la demande D3 : report (Berné), contradiction de date (La Monterrinoise), annonce simple (Guillac).
-- `examples/evenements-cas-durs.json` — date déduite probablement fausse (An Dro Iroise), rayon limite et nom alternatif (La Forest Orange), source communale seule (Guiclan), format duo chronométré et prix contradictoire (Plouay).
+- `examples/evenements-cas-durs.json` — collection de quatre événements isolés : date déduite probablement fausse (An Dro Iroise), rayon limite et nom alternatif (La Forest Orange), source communale seule (Guiclan), format duo chronométré et prix contradictoire (Plouay). Elle se valide contre `schemas/event-fixtures.schema.json`, qui référence `event.schema.json#/$defs/event` ; ce n'est pas une réponse complète.
 
-Validés contre le schéma le 30 décembre 2026 (JSON Schema draft 2020-12), règle sémantique date⇒incertain vérifiée sur les sept événements.
+La réponse Vannes se valide contre `schemas/event.schema.json`. Les fixtures se valident contre `schemas/event-fixtures.schema.json`. Les deux utilisent JSON Schema draft 2020-12 ; la règle sémantique date⇒incertain doit également être vérifiée.
