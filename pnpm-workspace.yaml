@@ -1,4 +1,0 @@
-packages:
-  - 'configs/*'
-  - 'packages/*'
-  - 'www'
