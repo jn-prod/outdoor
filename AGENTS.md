@@ -1,6 +1,6 @@
 # AGENTS.md — domaine événements outdoor
 
-Repo du domaine événements de l'écosystème agentique de Nicolas Jouanno, référencé par le registre https://agents.nicolasjouanno.com/llms.txt. État : expérimental, couverture en saison à prouver (retest printemps 2027, critère d'arrêt < 50 %).
+Repo du domaine événements de l'écosystème agentique de Nicolas Jouanno, référencé par le registre https://agents.nicolasjouanno.com/llms.txt. Compétence générique de fiabilisation des recherches d'événements outdoor (VTT, trail, gravel, randonnée pédestre), France au minimum, paramétrée par discipline et zone. État : expérimental, couverture en saison à prouver (retest printemps 2027, critère d'arrêt < 50 %).
 
 ## Présent uniquement
 
