@@ -40,3 +40,4 @@ Ce domaine est une compétence seule : publication statique, rien n'est exécut�
 - [Choix de schéma](https://raw.githubusercontent.com/jn-prod/outdoor/main/docs/schema-choix.md).
 - [Rapport de test du prototype](https://raw.githubusercontent.com/jn-prod/outdoor/main/docs/test-prototype-2026-12-30.md).
 - [README du domaine](https://raw.githubusercontent.com/jn-prod/outdoor/main/README.md).
+- Licences : contenus (skill, docs, ce fichier) sous [CC BY 4.0](https://raw.githubusercontent.com/jn-prod/outdoor/main/LICENSE-CONTENT) ; schémas et exemples JSON sous [MIT](https://raw.githubusercontent.com/jn-prod/outdoor/main/LICENSE).
