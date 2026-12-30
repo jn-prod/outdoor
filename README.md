@@ -10,8 +10,9 @@ Registre de l'écosystème : https://agents.nicolasjouanno.com/llms.txt
 
 - `llms.txt` — point d'entrée pour un agent qui ne lit qu'une URL.
 - `skills/vtt-discovery/SKILL.md` — procédure complète : critères, familles de sources, normalisation, déduplication, états de vérification, restitution.
-- `schemas/event.schema.json` — schéma v0.1.0 d'une réponse de découverte : critères, couverture toujours partielle, provenance par champ, nature de la date, statut jamais déduit, contradictions exposées, inconnues nommées. Choix documentés dans `docs/schema-choix.md`.
-- `examples/` — exemples réels validés contre le schéma.
+- `schemas/event.schema.json` — schéma v0.1.0 d'une réponse de découverte complète.
+- `schemas/event-fixtures.schema.json` — schéma de validation des fixtures d'événements isolés, référencé au `$defs.event` du schéma principal.
+- `examples/` — réponse complète et cas durs, chacun validable par son schéma dédié. Choix documentés dans `docs/schema-choix.md`.
 - `docs/test-prototype-2026-12-30.md` — rapport du test du prototype.
 
 ## Règles
