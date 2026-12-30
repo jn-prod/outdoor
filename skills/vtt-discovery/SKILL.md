@@ -9,6 +9,30 @@ Découvrir des événements VTT publiés sur des sources distribuées — sites 
 
 Le principe : **la découverte est une lecture, pas une base de données**. Chaque résultat dit d'où il vient, quand il a été vérifié, et ce qui reste inconnu.
 
+## 0. Contrat de données
+
+Ce domaine est une compétence seule. L'utilisateur déclare ses sources de mémoire externe à son LLM ; le LLM hôte établit la connexion avec cette mémoire et y lit les entrées du contrat. Le domaine ne se connecte à rien, ne stocke rien et n'inscrit rien.
+
+**Consommé** — entrées déclarées, lues par le LLM hôte dans la mémoire externe de l'utilisateur, ou fournies par lui en conversation :
+
+- **Critères** : fenêtre temporelle, zone et rayon, distances, discipline, préférences (§ 1).
+- **Historique** : événements déjà faits et sélections passées, quand l'utilisateur les a déclarés, pour écarter les doublons et calibrer les propositions.
+- **Objectif** : objectif sportif ou échéance visée, quand la demande s'y rattache, pour situer les candidats par rapport à cette échéance.
+
+Une entrée absente est une inconnue déclarée : elle se demande ou s'énonce comme hypothèse (§ 1), elle ne se suppose pas en silence.
+
+**Produit** :
+
+- **Candidats sourcés** : événements normalisés et dédupliqués, provenance par champ, état de vérification, contradictions exposées, inconnues explicites, couverture de la recherche (§ 6).
+- **Sélections proposées** : les événements retenus par l'utilisateur, proposés à l'écriture dans sa mémoire externe par le LLM hôte, uniquement sur son approbation explicite. Le format d'écriture est celui de la mémoire externe ; le domaine n'en impose aucun.
+
+**Frontière** :
+
+- La connexion à la mémoire externe est établie par le LLM hôte, jamais par le domaine : aucun compte, aucun token, aucun backend côté domaine.
+- Le consentement d'accès à la mémoire se joue côté mémoire externe et LLM hôte ; le domaine ne recueille aucun consentement et ne demande aucun accès.
+- Critères, historique, objectif et sélections restent dans la mémoire externe de l'utilisateur ; rien de personnel n'est stocké dans ce domaine.
+- Aucune inscription et aucun contact d'organisateur : la sélection proposée à la mémoire externe ne vaut ni inscription ni engagement (§ Règles dures).
+
 ## Règles dures
 
 - **Sources publiques uniquement, dans leurs conditions.** Aucun contournement d'anti-bot, aucun scraping contre les protections ou les CGU d'un site, aucun login, aucune plateforme fermée. Une source qui exige une connexion ou bloque l'accès est déclarée « non consultable » et on passe à la suivante — c'est un état normal, pas un échec à contourner.
@@ -20,7 +44,7 @@ Le principe : **la découverte est une lecture, pas une base de données**. Chaq
 
 ## 1. Interpréter la demande
 
-Extraire les critères structurés et les énoncer avant de chercher :
+Extraire les critères structurés depuis les entrées déclarées du contrat (§ 0) — critères, historique, objectif lus par le LLM hôte dans la mémoire externe, ou fournis en conversation — et les énoncer avant de chercher :
 
 - **Fenêtre temporelle** : date exacte ou intervalle, fuseau Europe/Paris par défaut en France. « Dimanche prochain » se résout en date absolue, énoncée.
 - **Zone** : lieu de référence et rayon en km. Sans rayon, proposer un défaut explicite (50 km) plutôt que de le supposer en silence.
@@ -92,7 +116,7 @@ Réponse concise, triée par date puis par distance au point de référence :
 1. **Rappel des critères** tels qu'interprétés, hypothèses incluses.
 2. **Résultats**, un bloc par événement : nom, date, commune (distance approx.), distances proposées, organisateur, prix/inscription si connus, état de vérification, lien source direct, inconnues explicites (« heure de départ non publiée », « prix inconnu »).
 3. **Couverture** : familles de sources consultées, sources non consultables, et la réserve d'usage — recherche partielle, l'absence d'événement dans les résultats ne prouve pas qu'il n'existe pas.
-4. **Suite possible** : élargir le rayon ou la fenêtre, vérifier un événement précis, préparer l'objectif — sans jamais inscrire ni contacter.
+4. **Suite possible** : élargir le rayon ou la fenêtre, vérifier un événement précis, préparer l'objectif — sans jamais inscrire ni contacter. Si l'utilisateur retient des événements, proposer la sélection à l'écriture dans sa mémoire externe, par le LLM hôte et sur son approbation explicite (§ 0) ; sans approbation, rien n'est écrit.
 
 Si aucun événement n'est trouvé : le dire, dire où on a cherché, et proposer l'élargissement le plus proche (fenêtre, rayon, discipline voisine). Un résultat vide honnête vaut mieux qu'un événement périmé présenté comme à venir.
 

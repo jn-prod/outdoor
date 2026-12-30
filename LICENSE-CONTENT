@@ -1,0 +1,18 @@
+Contenus du domaine outdoor
+Copyright (c) 2026 Nicolas Jouanno
+
+Les contenus de ce dépôt (skills/, docs/, llms.txt, README.md, AGENTS.md)
+sont mis à disposition sous licence
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/legalcode.fr
+
+Attribution : « outdoor, domaine événements — Nicolas Jouanno,
+https://github.com/jn-prod/outdoor ».
+
+Exceptions :
+- Les citations de sources tierces restent soumises aux conditions de
+  leurs auteurs ; elles sont reproduites à titre de citation, avec
+  renvoi vers la source.
+
+Les schémas (schemas/) et les exemples JSON (examples/) sont sous
+licence MIT : voir LICENSE.

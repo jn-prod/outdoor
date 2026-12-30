@@ -4,7 +4,7 @@ Repo du domaine événements de l'écosystème agentique de Nicolas Jouanno, ré
 
 ## Présent uniquement
 
-L'arbre contient le présent du domaine : `llms.txt`, `skills/vtt-discovery/SKILL.md`, `schemas/event.schema.json`, `examples/`, `docs/`. Pas de code d'application, pas d'inventaire d'événements, pas de récit d'historique dans les fichiers : l'historique git conserve le passé.
+L'arbre contient le présent du domaine : `llms.txt`, `skills/vtt-discovery/SKILL.md`, `schemas/event.schema.json`, `examples/`, `docs/`, `LICENSE`, `LICENSE-CONTENT`. Pas de code d'application, pas d'inventaire d'événements, pas de récit d'historique dans les fichiers : l'historique git conserve le passé.
 
 ## Conventions
 
@@ -13,4 +13,4 @@ L'arbre contient le présent du domaine : `llms.txt`, `skills/vtt-discovery/SKIL
 - Provenance par champ, contradictions exposées, inconnues nommées : aucun champ inventé, aucune distance d'édition précédente transférée.
 - Sources publiques dans leurs conditions : aucun contournement d'anti-bot, aucun login, lecture seule, aucune coordonnée personnelle d'organisateur.
 - Aucun secret, aucune donnée personnelle dans ce repo. Les préférences de l'utilisateur restent chez lui.
-- Licence du skill et du schéma : à trancher par Nicolas, ne pas en déclarer une sans son accord.
+- Licences déclarées : contenus (skill, docs, `llms.txt`) sous CC BY 4.0 (`LICENSE-CONTENT`), schémas et exemples JSON sous MIT (`LICENSE`).
