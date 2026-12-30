@@ -24,7 +24,7 @@ La réserve est majeure : **7 demandes sur 10 aboutissent à un résultat vide**
 | D10 Quimper janvier, 70 km, multi | mois | 4 (1 Vérifié, 1 Annoncé, 2 Incertain) | 1 Annoncé (Guiclan) | ~14 min |
 
 - **Couverture estimée** (première passe / union des deux passes) : 90 % candidats, 83 % événements solides. Le seul manqué : une journée découverte de club annoncée sur un site communal, absente des agendas spécialisés.
-- **Précision** : aucun événement périmé, annulé, reporté ou hors discipline présenté comme résultat valide. Les candidats douteux sont sortis en état Incertain avec la raison.
+- **Précision** : aucun événement périmé, annulé ou hors discipline présenté comme résultat valide. Un événement reporté n'est retenu que si sa nouvelle date est publiée ; son statut reste `postponed` et son ancienne date est conservée. Les candidats douteux sont sortis en état Incertain avec la raison.
 - **Temps** : ~11,5 min par demande en moyenne, vérification incluse. La première passe seule est de l'ordre de 5-8 min. C'est le coût réel d'une découverte sourcée ; un cache ou un index ne se justifiera que si ce temps se répète pour les mêmes demandes.
 - **Doublons** : massifs côté sources (même événement décliné sur des dizaines de pages d'agenda par département/discipline, flux DATAtourisme recopiés), mais regroupés correctement à chaque fois. Aucune fusion abusive constatée.
 
