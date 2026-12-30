@@ -58,11 +58,13 @@
         "gravel",
         "road",
         "walking",
+        "hiking",
         "trail-running",
         "run-and-bike",
         "other"
       ],
-      "type": "string"
+      "type": "string",
+      "description": "vtt, gravel, trail-running, hiking (randonnée pédestre), walking (marche), road, run-and-bike, other. La discipline se déclare par parcours : un événement multi-activités porte plusieurs parcours de disciplines différentes."
     },
     "event": {
       "additionalProperties": false,
@@ -143,6 +145,29 @@
                   "unknown"
                 ],
                 "type": "string"
+              },
+              "name": {
+                "description": "Nom du parcours tel que publié (ex. Le Baret, Gravel Passion), quand l'événement en nomme plusieurs.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "startTime": {
+                "description": "Heure de départ de ce parcours si publiée ; les horaires diffèrent souvent par parcours, ne jamais appliquer l'horaire de l'événement à chaque parcours. Null si non publiée ou contradictoire (contradiction exposée dans contradictions).",
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "startDate": {
+                "description": "Jour de départ de ce parcours quand il diffère du jour principal de l'événement (week-end multi-parcours, formats ultra).",
+                "format": "date",
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "required": [
@@ -207,6 +232,25 @@
                 "string",
                 "null"
               ]
+            },
+            "department": {
+              "description": "Département de la commune de départ, si publié ou sans ambiguïté.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "region": {
+              "description": "Région de la commune de départ, si publiée ou sans ambiguïté.",
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "countryCode": {
+              "description": "Code pays ISO 3166-1 alpha-2 de la commune de départ (FR par défaut dans le périmètre actuel).",
+              "pattern": "^[A-Z]{2}$",
+              "type": "string"
             }
           },
           "required": [
@@ -466,16 +510,59 @@
         "windowStart": {
           "format": "date",
           "type": "string"
+        },
+        "zone": {
+          "additionalProperties": false,
+          "description": "Zone cherchée. radius = rayon autour de referencePlace ; municipality/department/region/country = périmètre administratif nommé. La France entière est une zone valide, à resserrer par la fenêtre et les disciplines.",
+          "properties": {
+            "type": {
+              "enum": [
+                "radius",
+                "municipality",
+                "department",
+                "region",
+                "country"
+              ],
+              "type": "string"
+            },
+            "name": {
+              "description": "Nom du périmètre (commune, département, région, pays) ; pour radius, le lieu de référence.",
+              "type": "string"
+            },
+            "countryCode": {
+              "pattern": "^[A-Z]{2}$",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "name"
+          ],
+          "type": "object"
+        },
+        "elevationGainM": {
+          "additionalProperties": false,
+          "description": "Fourchette de dénivelé positif souhaitée, critère de premier rang en trail et randonnée.",
+          "properties": {
+            "max": {
+              "minimum": 0,
+              "type": "number"
+            },
+            "min": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "type": "object"
         }
       },
       "required": [
         "windowStart",
         "windowEnd",
-        "referencePlace",
-        "radiusKm",
         "disciplines"
       ],
-      "type": "object"
+      "type": "object",
+      "description": "Critères interprétés. zone déclare le périmètre ; referencePlace/radiusKm restent valides pour une zone radius et pour les réponses antérieures."
     },
     "source": {
       "additionalProperties": false,
@@ -525,7 +612,7 @@
   "$id": "https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
-  "description": "Schéma expérimental v0.1.0, extrait des sorties réelles du prototype vtt-discovery (test du 30 décembre 2026). Une réponse de découverte : critères interprétés, couverture de la recherche, événements normalisés avec provenance par champ, contradictions exposées et inconnues explicites. Aucune exhaustivité n'est promise : completeness vaut toujours partial.",
+  "description": "Schéma expérimental v0.2.0. Une réponse de découverte d'événements outdoor (VTT, trail, gravel, randonnée pédestre), en France au minimum : critères interprétés (disciplines, zone — rayon, commune, département, région ou pays), couverture de la recherche, événements normalisés avec provenance par champ, contradictions exposées et inconnues explicites. Aucune exhaustivité n'est promise : completeness vaut toujours partial.",
   "properties": {
     "coverage": {
       "$ref": "#/$defs/coverage"
@@ -540,7 +627,7 @@
       "$ref": "#/$defs/query"
     },
     "schemaVersion": {
-      "const": "0.1.0"
+      "const": "0.2.0"
     }
   },
   "required": [
