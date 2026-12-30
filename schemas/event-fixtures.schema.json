@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event-fixtures.schema.json",
+  "title": "Outdoor event discovery hard-case fixtures",
+  "description": "Collection de fixtures : chaque élément est un événement normalisé conforme à $defs.event du schéma principal. Ce fichier n'est pas une réponse de découverte complète.",
+  "type": "array",
+  "items": {
+    "$ref": "./event.schema.json#/$defs/event"
+  }
+}
