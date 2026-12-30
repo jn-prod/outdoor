@@ -1,4 +1,4 @@
-# Schéma d'événement v0.1.0 — choix
+# Schéma d'événement v0.2.0 — choix
 
 *Schéma extrait des sorties réelles du prototype, pas spécifié avant. Réponse complète : `schemas/event.schema.json` ; fixtures d'événements isolés : `schemas/event-fixtures.schema.json` ; exemples : `examples/` ; rapport de test : `docs/test-prototype-2026-12-30.md`.*
 
@@ -16,11 +16,21 @@
 - **Le format est dans le schéma** (`free-ride`, `timed-duo`, `discovery-day`, `gpx-track`…) : il a changé l'interprétation de deux résultats sur dix au test.
 - **Le rayon énonce son mode** (`straight-line` par défaut) et les cas limites se signalent en `distanceNote` (La Forest Orange : dans le rayon à vol d'oiseau, hors rayon par la route).
 - **Organisateur = structure seule**, jamais de coordonnées personnelles.
-- **Version `0.1.0`, expérimentale** : pas de gouvernance de protocole avant un deuxième implémenteur (note d'architecture). Les identifiants sont en anglais, les descriptions en français — convention des schémas du registre ; la licence du schéma et du skill reste à trancher par Nicolas (question 6 de la note), donc aucune licence n'est déclarée dans le manifeste pour ce domaine.
+- **Version `0.2.0`, expérimentale** : pas de gouvernance de protocole avant un deuxième implémenteur (note d'architecture). Les identifiants sont en anglais, les descriptions en français — convention des schémas du registre.
+
+## Généralisation disciplines et zone (v0.2.0)
+
+- **Discipline par parcours** : `vtt`, `gravel`, `trail-running`, `hiking` (randonnée pédestre), `walking`, `road`, `run-and-bike`, `other`. Un événement multi-activités porte plusieurs parcours ; un parcours pédestre au programme d'un trail se déclare `hiking`, il ne requalifie pas l'événement.
+- **Zone déclarée** : `query.zone` (`radius`, `municipality`, `department`, `region`, `country`) ; la France entière est une zone valide, resserrée par la fenêtre et les disciplines. `referencePlace`/`radiusKm` restent valides pour un rayon et pour les réponses antérieures ; ils ne sont plus requis quand une zone administrative est déclarée.
+- **Parcours nommés et datés** : `courses[].name`, `courses[].startDate`, `courses[].startTime` — les jours et horaires diffèrent par parcours (week-end trail, formats ultra) ; un horaire contradictoire reste `null` et s'expose dans `contradictions`.
+- **Lieu situé** : `location.department`, `location.region`, `location.countryCode` en plus de la commune.
+- **Dénivelé en critère** : `query.elevationGainM`, premier rang en trail et randonnée.
+- Rétrocompatibilité : ajouts optionnels et énumération étendue ; seul `schemaVersion` change de valeur (`0.1.0` → `0.2.0`), les exemples antérieurs sont revalidés après bump.
 
 ## Exemples
 
 - `examples/reponse-vannes-fevrier-2027.json` — réponse complète de la demande D3 : report (Berné), contradiction de date (La Monterrinoise), annonce simple (Guillac).
+- `examples/reponse-france-trail-gravel-rando.json` — réponse France entière, printemps 2027 : gravel dans le Lot vérifié sur règlement d'organisateur, trail à Annecy annoncé sur agenda seul avec horaires par parcours sur deux jours, trail du Hautacam vérifié sur plateforme d'inscription avec contradiction interne d'horaire et parcours pédestre `hiking`.
 - `examples/evenements-cas-durs.json` — collection de quatre événements isolés : date déduite probablement fausse (An Dro Iroise), rayon limite et nom alternatif (La Forest Orange), source communale seule (Guiclan), format duo chronométré et prix contradictoire (Plouay). Elle se valide contre `schemas/event-fixtures.schema.json`, qui référence `event.schema.json#/$defs/event` ; ce n'est pas une réponse complète.
 
 La réponse Vannes se valide contre `schemas/event.schema.json`. Les fixtures se valident contre `schemas/event-fixtures.schema.json`. Les deux utilisent JSON Schema draft 2020-12 ; la règle sémantique date⇒incertain doit également être vérifiée.

@@ -1,0 +1,305 @@
+{
+  "coverage": {
+    "completeness": "partial",
+    "familiesConsulted": [
+      "specialized-agendas",
+      "registration-platforms",
+      "tourism-offices"
+    ],
+    "note": "Demandes de test du 30 décembre 2026 : trail autour d'Annecy en avril 2027, randonnée dans les Pyrénées en mai 2027, gravel en France au printemps 2027. Échantillon, pas inventaire.",
+    "unavailableSources": [
+      {
+        "name": "Groupes et pages de réseaux sociaux des organisateurs",
+        "reason": "Plateformes fermées ou derrière connexion : hors de portée par conception."
+      }
+    ]
+  },
+  "events": [
+    {
+      "courses": [
+        {
+          "discipline": "gravel",
+          "distanceKm": 100,
+          "elevationGainM": 2000,
+          "format": "gpx-track",
+          "name": "Gravel Action",
+          "startDate": "2027-03-28",
+          "startTime": null
+        },
+        {
+          "discipline": "gravel",
+          "distanceKm": 80,
+          "elevationGainM": 1500,
+          "format": "gpx-track",
+          "name": "Gravel Passion",
+          "startDate": "2027-03-28",
+          "startTime": null
+        },
+        {
+          "discipline": "gravel",
+          "distanceKm": 55,
+          "elevationGainM": 1200,
+          "format": "gpx-track",
+          "name": "Gravel Révélation",
+          "startDate": "2027-03-28",
+          "startTime": null
+        }
+      ],
+      "date": {
+        "nature": "explicit",
+        "previousDate": null,
+        "startDate": "2027-03-28",
+        "startTime": null,
+        "timezone": "Europe/Paris"
+      },
+      "freshness": {
+        "consultedAt": "2026-12-30",
+        "reviewAfter": "2027-03-21"
+      },
+      "location": {
+        "countryCode": "FR",
+        "department": "Lot",
+        "distanceFromReferenceKm": null,
+        "municipality": "Tour-de-Faure",
+        "region": "Occitanie",
+        "startPlace": "Salle des fêtes de Tour de Faure"
+      },
+      "name": "Rando Gravel Éléments",
+      "organizer": {
+        "name": "Sports et Nature de Tour de Faure"
+      },
+      "prices": [
+        {
+          "amount": 20,
+          "channel": "online",
+          "currency": "EUR"
+        }
+      ],
+      "registration": {
+        "channel": "online",
+        "closesAt": "2027-03-21T23:59:00+01:00"
+      },
+      "sources": [
+        {
+          "consultedAt": "2026-12-30",
+          "fields": ["name", "date", "location", "courses", "prices", "registration", "organizer"],
+          "primary": false,
+          "type": "agenda",
+          "url": "https://followmysport.com/courses/rando-gravel-elements/"
+        },
+        {
+          "consultedAt": "2026-12-30",
+          "fields": ["name", "date", "location", "courses", "prices", "registration", "organizer"],
+          "primary": true,
+          "type": "organizer",
+          "url": "https://chrono-start.fr/Inscription/media/upload/course/5616-1793024902.pdf"
+        }
+      ],
+      "status": "registration-open",
+      "unknowns": ["startTime: départs échelonnés publiés en plages, pas d'heure unique par parcours", "trace GPX dévoilée la semaine précédant l'événement, parcours non balisé"],
+      "verification": {
+        "reason": "Règlement de l'organisateur consulté directement, concordant avec la fiche agenda : date explicite 28 mars 2027, trois parcours gravel, inscription en ligne jusqu'au 21 mars 2027.",
+        "state": "verified"
+      }
+    },
+    {
+      "courses": [
+        {
+          "discipline": "trail-running",
+          "distanceKm": 43,
+          "elevationGainM": 2800,
+          "format": "race",
+          "name": "Le Baret",
+          "startDate": "2027-04-11",
+          "startTime": "07:00"
+        },
+        {
+          "discipline": "trail-running",
+          "distanceKm": 23,
+          "elevationGainM": null,
+          "format": "race",
+          "name": "Le Veyrier",
+          "startDate": "2027-04-11",
+          "startTime": "09:30"
+        },
+        {
+          "discipline": "trail-running",
+          "distanceKm": 13.5,
+          "elevationGainM": null,
+          "format": "race",
+          "name": "La Roro Pignon",
+          "startDate": "2027-04-11",
+          "startTime": "10:15"
+        },
+        {
+          "discipline": "trail-running",
+          "distanceKm": 10,
+          "elevationGainM": null,
+          "format": "timed-duo",
+          "name": "Le Duo",
+          "startDate": "2027-04-10",
+          "startTime": "17:30"
+        }
+      ],
+      "date": {
+        "nature": "explicit",
+        "previousDate": null,
+        "startDate": "2027-04-10",
+        "startTime": null,
+        "timezone": "Europe/Paris"
+      },
+      "freshness": {
+        "consultedAt": "2026-12-30",
+        "reviewAfter": "2027-03-01"
+      },
+      "location": {
+        "countryCode": "FR",
+        "department": "Haute-Savoie",
+        "distanceFromReferenceKm": null,
+        "municipality": "Annecy",
+        "region": "Auvergne-Rhône-Alpes",
+        "startPlace": "Complexe des Glaisins, Annecy-le-Vieux"
+      },
+      "name": "Trail d'Annecy – Les Glaisins",
+      "organizer": {
+        "name": "Annecy Athlétisme et Annecy CSAV Handball"
+      },
+      "prices": [
+        {"amount": 55, "appliesTo": "Le Baret", "channel": "online", "currency": "EUR"},
+        {"amount": 35, "appliesTo": "Le Veyrier", "channel": "online", "currency": "EUR"},
+        {"amount": 25, "appliesTo": "La Roro Pignon", "channel": "online", "currency": "EUR"},
+        {"amount": 45, "appliesTo": "Le Duo, par équipe de deux", "channel": "online", "currency": "EUR"}
+      ],
+      "registration": {
+        "channel": "online",
+        "closesAt": null
+      },
+      "sources": [
+        {
+          "consultedAt": "2026-12-30",
+          "fields": ["name", "date", "location", "courses", "prices", "organizer"],
+          "primary": false,
+          "type": "agenda",
+          "url": "https://letsraw.com/race/trail-d-annecy-les-glaisins2027-annecy-france-"
+        }
+      ],
+      "status": "announced",
+      "unknowns": ["elevationGainM des parcours autres que Le Baret", "registration.closesAt", "barrière horaire du km 27 annoncée à confirmer par la source"],
+      "verification": {
+        "reason": "Une seule source consultée, agenda spécialisé déclarant un contrôle sur le site de l'organisateur le 14 décembre 2026 ; pas de source primaire consultée directement, donc Annoncé. Week-end sur deux jours, horaires différents par parcours.",
+        "state": "announced"
+      }
+    },
+    {
+      "contradictions": [
+        {
+          "field": "courses[24 km].startTime",
+          "values": [
+            {"sourceUrl": "https://pyreneeschrono.fr/evenement/trail-du-hautacam/", "value": "09:00 dans l'en-tête du parcours"},
+            {"sourceUrl": "https://pyreneeschrono.fr/evenement/trail-du-hautacam/", "value": "5h00 dans les informations pratiques de la même page"}
+          ]
+        }
+      ],
+      "courses": [
+        {
+          "discipline": "trail-running",
+          "distanceKm": 70,
+          "elevationGainM": 4640,
+          "format": "race",
+          "name": "Trail du Hautacam 70 km",
+          "startDate": "2027-05-29",
+          "startTime": "05:00"
+        },
+        {
+          "discipline": "trail-running",
+          "distanceKm": 45.8,
+          "elevationGainM": 2660,
+          "format": "race",
+          "name": "Trail du Hautacam 45 km",
+          "startDate": "2027-05-29",
+          "startTime": "07:00"
+        },
+        {
+          "discipline": "trail-running",
+          "distanceKm": 24.1,
+          "elevationGainM": 1640,
+          "format": "race",
+          "name": "Trail du Hautacam 24 km",
+          "startDate": "2027-05-29",
+          "startTime": null
+        },
+        {
+          "discipline": "hiking",
+          "distanceKm": 11.5,
+          "elevationGainM": 730,
+          "format": "free-ride",
+          "name": "Randonnée pédestre",
+          "startDate": "2027-05-29",
+          "startTime": "09:15"
+        }
+      ],
+      "date": {
+        "nature": "explicit",
+        "previousDate": null,
+        "startDate": "2027-05-29",
+        "startTime": null,
+        "timezone": "Europe/Paris"
+      },
+      "freshness": {
+        "consultedAt": "2026-12-30",
+        "reviewAfter": "2027-04-01"
+      },
+      "location": {
+        "countryCode": "FR",
+        "department": "Hautes-Pyrénées",
+        "distanceFromReferenceKm": null,
+        "municipality": "Beaucens",
+        "region": "Occitanie",
+        "startPlace": null
+      },
+      "name": "Trail du Hautacam",
+      "organizer": {
+        "name": "La Ronde des Bualas"
+      },
+      "prices": [
+        {"amount": 70, "appliesTo": "70 km", "channel": "online", "currency": "EUR"},
+        {"amount": 45, "appliesTo": "45 km", "channel": "online", "currency": "EUR"},
+        {"amount": 25, "appliesTo": "24 km", "channel": "online", "currency": "EUR"},
+        {"amount": 12, "appliesTo": "Randonnée pédestre", "channel": "online", "currency": "EUR"}
+      ],
+      "registration": {
+        "channel": "online",
+        "closesAt": null
+      },
+      "sources": [
+        {
+          "consultedAt": "2026-12-30",
+          "fields": ["name", "date", "location", "courses", "prices", "organizer"],
+          "primary": true,
+          "type": "registration-platform",
+          "url": "https://pyreneeschrono.fr/evenement/trail-du-hautacam/"
+        }
+      ],
+      "status": "registration-open",
+      "unknowns": ["courses[24 km].startTime contradictoire dans la source", "registration.closesAt", "startPlace exact"],
+      "verification": {
+        "reason": "Plateforme d'inscription de l'événement consultée directement, date explicite 29 mai 2027 ; contradiction interne d'horaire sur le 24 km exposée, parcours pédestre non chronométré au programme du trail signalé comme parcours hiking.",
+        "state": "verified"
+      }
+    }
+  ],
+  "query": {
+    "assumptions": [
+      "Zone France entière resserrée par la fenêtre printemps 2027 et les disciplines trail, gravel et randonnée pédestre ; échantillon, pas inventaire."
+    ],
+    "disciplines": ["trail-running", "gravel", "hiking"],
+    "windowEnd": "2027-05-31",
+    "windowStart": "2027-03-01",
+    "zone": {
+      "countryCode": "FR",
+      "name": "France",
+      "type": "country"
+    }
+  },
+  "schemaVersion": "0.2.0"
+}
