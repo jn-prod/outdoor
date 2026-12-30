@@ -1,60 +1,16 @@
-# AGENTS.md — Instructions pour les agents IA
+# AGENTS.md — domaine événements outdoor
 
-## 1. Lire les README avant toute intervention
+Repo du domaine événements de l'écosystème agentique de Nicolas Jouanno, référencé par le registre https://agents.nicolasjouanno.com/llms.txt. État : expérimental, couverture en saison à prouver (retest printemps 2027, critère d'arrêt < 50 %).
 
-Avant de commencer toute tâche sur ce projet, consulter les README suivants dans l'ordre :
+## Présent uniquement
 
-1. [README.md](./README.md) — Vue d'ensemble du monorepo (structure, packages, CI, tooling)
-2. [www/README.md](./www/README.md) — Conventions du site Jekyll (BEM, Liquid, JS, données)
-3. [GETTING-STARTED.md](./GETTING-STARTED.md) — Installation et commandes de dev
+L'arbre contient le présent du domaine : `llms.txt`, `skills/vtt-discovery/SKILL.md`, `schemas/event.schema.json`, `examples/`, `docs/`. Pas de code d'application, pas d'inventaire d'événements, pas de récit d'historique dans les fichiers : l'historique git conserve le passé.
 
-Ces fichiers contiennent les conventions de code, la structure des fichiers, et les décisions d'architecture à respecter.
+## Conventions
 
----
-
-## 2. Stack et conventions clés
-
-- **Site** : Jekyll 4, CSS natif BEM, Vanilla JS ES modules — pas de framework CSS, pas de bundler côté site
-- **Packages** : TypeScript exécuté par `ts-node` — `packages/calendar`, `packages/repository`, `packages/type`
-- **Monorepo** : pnpm workspaces (`packages/*`, `configs/*`, `www`) — pas de Turborepo
-- **Données** : Supabase (table `events`, RLS strict). Les soumissions publiques passent par le formulaire `/calendrier/ajouter.html`, puis par l'Edge Function `submit-event` qui valide et limite les requêtes avant l'écriture.
-- **Modération** : a posteriori, une issue `moderation` par soumission sur alfred (workflow Modération, toutes les 3 h) ; les events sont `active=true` par défaut et masquables via `active=false` dans le dashboard.
-- **CSS** : tout dans `www/assets/css/main.css`
-- **HTML** : HTML sémantique, `<details>/<summary>` pour les accordéons — pas de JS pour le toggle
-- **JS** : ES modules natifs (`<script type="module">`), filtrage des événements par attribut `hidden`
-
----
-
-## 3. Linting et formatage
-
-Les trois outils de lint sont centralisés à la racine et s'exécutent via `pnpm lint` / `pnpm lint:fix`.
-
-| Outil     | Périmètre         | Config              |
-| --------- | ----------------- | ------------------- |
-| ESLint 10 | `*.ts`, `*.js`    | `eslint.config.mjs` |
-| Stylelint | `*.css`           | `.stylelintrc.json` |
-| Prettier  | tous les fichiers | `.prettierrc.js`    |
-
-La CI lance `pnpm lint` avant chaque déploiement : un échec bloque la mise en ligne.
-
----
-
-## 4. Ce qu'il ne faut pas faire
-
-- Ne pas introduire de framework CSS (Bootstrap, Tailwind…)
-- Ne pas introduire de bundler côté site (Webpack, Vite…)
-- Ne pas utiliser de classes utilitaires inline — tout CSS passe par `www/assets/css/main.css`
-- Ne pas publier de packages npm — ce projet est un site personnel, pas une librairie
-
-## Gouvernance
-
-Ce repo appartient à Nicolas Jouanno ; son agent s'appelle Alfred. La gouvernance transverse
-(profil, mémoire, état des projets et règles) vit dans le dépôt privé `alfred`, hors de ce
-dépôt public.
-
-Dans l'espace de travail local standard, lire `../alfred/AGENTS.md`. En cas de conflit, ses
-règles prévalent. Si `alfred` n'est pas accessible, signaler l'absence de contexte à Nicolas
-plutôt que d'improviser une doctrine locale.
-
-Règles d'interface communes aux deux sites (BEM, Flexbox, accessibilité, contrôles) :
-`../alfred/skills/frontend/SKILL.md`.
+- Les chemins `llms.txt`, `skills/vtt-discovery/SKILL.md`, `schemas/event.schema.json` et `examples/*.json` sont référencés par le registre orchestrator : ne pas les déplacer sans aligner le registre.
+- Toute évolution du schéma incrémente sa version et revalide les exemples contre le schéma (JSON Schema draft 2020-12), règle sémantique date ⇒ incertain comprise.
+- Provenance par champ, contradictions exposées, inconnues nommées : aucun champ inventé, aucune distance d'édition précédente transférée.
+- Sources publiques dans leurs conditions : aucun contournement d'anti-bot, aucun login, lecture seule, aucune coordonnée personnelle d'organisateur.
+- Aucun secret, aucune donnée personnelle dans ce repo. Les préférences de l'utilisateur restent chez lui.
+- Licence du skill et du schéma : à trancher par Nicolas, ne pas en déclarer une sans son accord.

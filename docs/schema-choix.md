@@ -1,16 +1,8 @@
 # Schéma d'événement v0.1.0 — choix
 
-*Étape 3 de l'architecture v1, 30 décembre 2026. Schéma extrait des sorties réelles du prototype (`../VTT-DISCOVERY-TEST.md`), pas spécifié avant. Fichier : `event.schema.json` ; exemples réels validés : `examples/`.*
+*Schéma extrait des sorties réelles du prototype, pas spécifié avant. Fichier : `schemas/event.schema.json` ; exemples réels validés : `examples/` ; rapport de test : `docs/test-prototype-2026-12-30.md`.*
 
-## Décision de publication
-
-**Un repo par domaine** (précision de Nicolas, 30 décembre 2026) : orchestrator ne porte que le registre/index et les contrats transverses ; le skill et le schéma vtt-discovery vivent dans le repo du domaine événements, et le manifeste ne fait que les référencer. Rien du domaine n'est copié dans orchestrator.
-
-Le domaine vivra dans le repo **`jn-prod/www-vtt-bzh`** actuel (archivé), que Nicolas renommera lui-même pour profiter de l'historique. Ni renommage, ni désarchivage, ni aucune modification de ce repo par un agent. Le contenu prêt à y entrer est préparé dans `repo/` : README, `llms.txt` de domaine, skill durci (`skills/vtt-discovery/SKILL.md`), schéma (`schemas/event.schema.json`), exemples réels (`examples/`), rapport de test et cette note (`docs/`). Licence à trancher avant publication (question 6 de la note d'architecture) ; base canonique et `$id` du schéma à aligner sur l'URL définitive après renommage.
-
-En attendant le renommage/désarchivage par Nicolas, le domaine reste **« en préparation »** dans le manifeste — aucun lien cassé, aucun contenu copié — et le référencement dans le registre attend l'URL définitive du repo renommé. La PR orchestrator de l'étape 3 se limite au contrat transverse : le manifeste et le validateur apprennent l'état intermédiaire **`experimental`** (entrypoints, ressources et skills référencés sous la base canonique du repo du domaine, licence possiblement non tranchée), prêt à recevoir le domaine dès son URL définitive connue.
-
-Justification de l'état expérimental, quand il s'appliquera : il dit honnêtement ce que le test a prouvé — précision et honnêteté du skill — et ce qu'il n'a pas prouvé : la couverture en saison. Passer directement « vivant » sur-promettrait. Conditions attachées : couverture partielle assumée, aucune exhaustivité, retest de saison avant tout passage à « vivant », critère d'arrêt inchangé (couverture < 50 % en saison ⇒ domaine arrêté ou réduit).
+État expérimental : la précision de la procédure est prouvée hors saison, la couverture en saison reste à prouver par un retest au printemps 2027. Critère d'arrêt : couverture < 50 % en saison ⇒ domaine arrêté ou réduit.
 
 ## Choix de schéma
 
