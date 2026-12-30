@@ -6,11 +6,20 @@ Ce fichier s'adresse à un modèle de langage. État **expérimental** : la pré
 
 Registre de l'écosystème : https://agents.nicolasjouanno.com/llms.txt
 
+## Contrat de données et frontière
+
+Ce domaine est une compétence seule : publication statique, rien n'est exécuté, aucune API dynamique, aucun secret, aucune donnée personnelle stockée. L'utilisateur déclare ses sources de mémoire externe à son LLM ; la connexion à cette mémoire est établie par le LLM hôte, jamais par le domaine.
+
+- **Consommé** : critères (fenêtre, zone et rayon, distances, discipline, préférences), historique (événements déjà faits, sélections passées) et objectif (objectif sportif ou échéance visée) — entrées déclarées, lues par le LLM hôte dans la mémoire externe de l'utilisateur, ou fournies par lui en conversation. Une entrée absente est une inconnue déclarée, pas une valeur supposée.
+- **Produit** : candidats sourcés (événements normalisés, provenance par champ, état de vérification, contradictions exposées, inconnues explicites, couverture de la recherche) et sélections proposées — les événements retenus par l'utilisateur, proposés à l'écriture dans sa mémoire externe par le LLM hôte, uniquement sur son approbation explicite.
+- **Consentement** : le consentement d'accès à la mémoire se joue côté mémoire externe et LLM hôte ; le domaine ne recueille aucun consentement, ne demande aucun accès, ne détient aucun compte ni token.
+- **Sans stockage ni inscription** : critères, historique, objectif et sélections restent dans la mémoire externe de l'utilisateur ; le domaine ne stocke rien de personnel, n'inscrit jamais l'utilisateur et ne contacte aucun organisateur. L'inscription se fait chez l'organisateur, par l'utilisateur.
+
 ## Procédure
 
-1. Lisez le skill `skills/vtt-discovery/SKILL.md` de ce repo : interprétation des critères, familles de sources, normalisation, déduplication, états de vérification, restitution. C'est la procédure complète ; ce fichier n'en est que le point d'entrée.
+1. Lisez le skill [vtt-discovery](https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md) : contrat de données (§ 0), interprétation des critères, familles de sources, normalisation, déduplication, états de vérification, restitution. C'est la procédure complète ; ce fichier n'en est que le point d'entrée.
 2. Cherchez uniquement sur des sources publiques, dans leurs conditions : aucun contournement d'anti-bot, aucun login, aucune plateforme fermée. Une source non consultable se déclare, elle ne se contourne pas.
-3. Restituez au format du schéma `schemas/event.schema.json` (v0.1.0) : critères interprétés, couverture de la recherche, événements avec provenance par champ, contradictions exposées, inconnues explicites. Pour valider des événements isolés de test, utilisez `schemas/event-fixtures.schema.json` ; les deux exemples sont dans `examples/`.
+3. Restituez au format du schéma [event.schema.json](https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json) (v0.1.0) : critères interprétés, couverture de la recherche, événements avec provenance par champ, contradictions exposées, inconnues explicites. Pour valider des événements isolés de test, utilisez [event-fixtures.schema.json](https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event-fixtures.schema.json).
 
 ## Règles qui ne se négocient pas
 
@@ -21,6 +30,14 @@ Registre de l'écosystème : https://agents.nicolasjouanno.com/llms.txt
 - Lecture seule : ne jamais inscrire l'utilisateur ni contacter un organisateur. L'inscription se fait chez l'organisateur, par l'utilisateur.
 - Ne pas republier les coordonnées personnelles des organisateurs ; renvoyer vers la source.
 
-## Frontière
+## Fichiers du domaine
 
-Publication statique : rien n'est exécuté, aucune API dynamique, aucun secret, aucune donnée personnelle. Les préférences de l'utilisateur (zones, disciplines, historique) restent chez lui ; ce domaine ne les reçoit pas.
+- [Skill vtt-discovery](https://raw.githubusercontent.com/jn-prod/outdoor/main/skills/vtt-discovery/SKILL.md) : procédure complète, contrat de données en § 0.
+- [Schéma d'une réponse de découverte](https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event.schema.json) (v0.1.0).
+- [Schéma de validation des événements isolés de test](https://raw.githubusercontent.com/jn-prod/outdoor/main/schemas/event-fixtures.schema.json).
+- [Exemple : réponse Vannes, février 2027](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/reponse-vannes-fevrier-2027.json).
+- [Exemple : événements, cas durs](https://raw.githubusercontent.com/jn-prod/outdoor/main/examples/evenements-cas-durs.json).
+- [Choix de schéma](https://raw.githubusercontent.com/jn-prod/outdoor/main/docs/schema-choix.md).
+- [Rapport de test du prototype](https://raw.githubusercontent.com/jn-prod/outdoor/main/docs/test-prototype-2026-12-30.md).
+- [README du domaine](https://raw.githubusercontent.com/jn-prod/outdoor/main/README.md).
+- Licences : contenus (skill, docs, ce fichier) sous [CC BY 4.0](https://raw.githubusercontent.com/jn-prod/outdoor/main/LICENSE-CONTENT) ; schémas et exemples JSON sous [MIT](https://raw.githubusercontent.com/jn-prod/outdoor/main/LICENSE).

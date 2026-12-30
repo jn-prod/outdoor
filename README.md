@@ -14,13 +14,17 @@ Registre de l'écosystème : https://agents.nicolasjouanno.com/llms.txt
 - `schemas/event-fixtures.schema.json` — schéma de validation des fixtures d'événements isolés, référencé au `$defs.event` du schéma principal.
 - `examples/` — réponse complète et cas durs, chacun validable par son schéma dédié. Choix documentés dans `docs/schema-choix.md`.
 - `docs/test-prototype-2026-12-30.md` — rapport du test du prototype.
+- `LICENSE`, `LICENSE-CONTENT` — licences du domaine (voir Licence).
 
 ## Règles
 
 Sources publiques dans leurs conditions, aucun contournement d'anti-bot, aucun login, lecture seule. « Date à confirmer » ⇒ Incertain. Concordance d'agrégateurs ≠ indépendance des sources. Sites communaux et agendas locaux en famille de premier rang. Aucune coordonnée personnelle d'organisateur republiée.
 
+## Licence
+
+Contenus (skill, docs, `llms.txt`) : Creative Commons Attribution 4.0 International (CC BY 4.0), voir `LICENSE-CONTENT`. Schémas et exemples JSON : MIT, voir `LICENSE`.
+
 ## À trancher
 
-- Licence du skill et du schéma.
 - Base canonique de publication statique : les URL raw de ce repo pour l'instant, référencées par le registre.
 - Copies du skill aux points de découverte des agents.
