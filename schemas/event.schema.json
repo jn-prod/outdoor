@@ -153,7 +153,8 @@
           "type": "array"
         },
         "date": {
-          "$ref": "#/$defs/eventDate"
+          "$ref": "#/$defs/eventDate",
+          "description": "Date de l'édition recherchée. En cas de report avec nouvelle date publiée, startDate porte la nouvelle date et previousDate l'ancienne date."
         },
         "freshness": {
           "additionalProperties": false,
@@ -303,7 +304,7 @@
           "type": "array"
         },
         "status": {
-          "description": "Champ obligatoire, jamais déduit : unknown si aucune source ne le dit. Les reports et annulations restent listés chez certains agrégateurs ; le statut se revérifie à la source la plus récente.",
+          "description": "Champ obligatoire, jamais déduit : unknown si aucune source ne le dit. postponed désigne un report publié ; si une nouvelle date future est publiée, la renseigner dans date.startDate et conserver l'ancienne dans date.previousDate. Un report sans nouvelle date ne constitue pas un événement à venir.",
           "enum": [
             "announced",
             "registration-open",
@@ -328,7 +329,7 @@
               "type": "string"
             },
             "state": {
-              "description": "verified = Vérifié, announced = Annoncé, uncertain = Incertain, stale-or-cancelled = Périmé/annulé. État nommé, jamais un score. La concordance d'agrégateurs ne vaut pas indépendance : sans source primaire, announced est l'état honnête. Toute mention « date à confirmer » impose uncertain.",
+              "description": "verified = Vérifié, announced = Annoncé, uncertain = Incertain, stale-or-cancelled = Périmé/annulé. État nommé, jamais un score. La concordance d'agrégateurs ne vaut pas indépendance : sans source primaire, announced est l'état honnête. Toute mention « date à confirmer » impose uncertain. Un report avec nouvelle date future publiée peut rester announced ou verified ; stale-or-cancelled ne s'applique qu'à une date passée, une annulation, ou un report sans nouvelle date publiée.",
               "enum": [
                 "verified",
                 "announced",
@@ -378,7 +379,7 @@
           "type": "string"
         },
         "previousDate": {
-          "description": "Ancienne date en cas de report : les reports créent des doublons datés chez les agrégateurs.",
+          "description": "Ancienne date en cas de report ; startDate porte la nouvelle date publiée, afin de distinguer l'édition à venir des doublons datés chez les agrégateurs.",
           "format": "date",
           "type": [
             "string",
