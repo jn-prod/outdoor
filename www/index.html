@@ -13,6 +13,120 @@
 <meta property="og:url" content="https://outdoor.nicolasjouanno.com/">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary">
+<style>
+/* Design tokens repris de jn-prod/capacities, skills/design/assets/styles/_variables.scss
+   et base/_document.scss — valeurs exactes, aucun token sombre dans la source :
+   schéma clair déclaré comme dans capacities. */
+:root {
+  --breakpoint-m: 90rem;
+  --font-size: 1.6rem;
+  --font-size-h1: calc(var(--font-size) * 1.6);
+  --line-height: 1.4;
+  --font-family: "Lato", sans-serif;
+  --font-family-heading: "Abril Fatface", sans-serif;
+  --font-family-reading: "Source Serif 4", georgia, cambria, "Times New Roman", times, serif;
+  --b-color-neutral-0: #fff;
+  --b-color-neutral-10: #f5f5f5;
+  --b-color-neutral-30: #dee2e6;
+  --b-color-neutral-70: #495057;
+  --b-color-neutral-100: #000;
+  --b-color-border: var(--b-color-neutral-30);
+  --b-color-brand: #09645f;
+  --b-color-semantic-info-50: #007bff;
+  --b-color-semantic-info-foreground: color-mix(in srgb, var(--b-color-semantic-info-50) 60%, var(--b-color-neutral-100));
+  --size-1: 1px;
+  --size-4: 4px;
+  --size-8: 8px;
+  --size-16: 16px;
+  --size-32: 32px;
+  --size-64: 64px;
+  --size-128: 128px;
+  --b-font-size-small: 1.4rem;
+  --b-line-width-strong: 0.2rem;
+  --b-target-size: 4.4rem;
+  --b-duration-fast: 150ms;
+  --border: solid var(--b-color-border) var(--size-1);
+  --section-spacing-x: var(--size-128);
+  --section-spacing-y: var(--size-16);
+  --section-spacing: var(--section-spacing-y) var(--section-spacing-x);
+  @media screen and (width <= 90rem) {
+    --section-spacing-x: var(--size-16);
+  }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  color-scheme: light;
+  font-size: 62.5%;
+}
+body {
+  margin: 0;
+  background-color: var(--b-color-neutral-0);
+  color: var(--b-color-neutral-100);
+  font-size: var(--font-size);
+  font-family: var(--font-family);
+  line-height: var(--line-height);
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  max-width: var(--breakpoint-m);
+  margin-inline: auto;
+  padding: var(--size-64) var(--section-spacing-x);
+  border-top: solid var(--b-color-brand) var(--size-4);
+}
+h1 {
+  font-family: var(--font-family-heading);
+  font-weight: normal;
+  font-size: calc(var(--font-size-h1) * 1.6);
+  line-height: var(--line-height);
+  margin: 0 0 var(--size-32);
+  color: var(--b-color-brand);
+}
+p {
+  font-family: var(--font-family-reading);
+  max-width: 72ch;
+  margin: 0 0 var(--size-16);
+}
+ul {
+  list-style: none;
+  margin: var(--size-32) 0;
+  padding: 0;
+  display: grid;
+  gap: var(--size-8);
+  max-width: 72ch;
+}
+li {
+  border: var(--border);
+  border-left: solid var(--b-color-brand) var(--b-line-width-strong);
+  padding: var(--size-8) var(--size-16);
+  background-color: var(--b-color-neutral-10);
+}
+a {
+  color: var(--b-color-brand);
+  text-underline-offset: var(--size-4);
+  transition: color var(--b-duration-fast);
+}
+li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--b-target-size);
+  font-weight: bold;
+}
+a:hover { color: var(--b-color-semantic-info-foreground); }
+a:focus-visible {
+  outline: solid var(--b-color-semantic-info-foreground) var(--b-line-width-strong);
+  outline-offset: var(--size-4);
+}
+main > p:last-child {
+  font-family: var(--font-family);
+  font-size: var(--b-font-size-small);
+  color: var(--b-color-neutral-70);
+  border-top: var(--border);
+  padding-top: var(--size-16);
+}
+@media (prefers-reduced-motion: reduce) {
+  a { transition: none; }
+}
+</style>
 </head>
 <body>
 <main>
