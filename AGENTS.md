@@ -4,7 +4,7 @@ Repo du domaine événements de l'écosystème agentique de Nicolas Jouanno, ré
 
 ## Présent uniquement
 
-L'arbre contient le présent du domaine : `llms.txt`, `skills/discovery/SKILL.md`, `schemas/event.schema.json`, `examples/`, `docs/`, `LICENSE`, `LICENSE-CONTENT`. Pas de code d'application, pas d'inventaire d'événements, pas de récit d'historique dans les fichiers : l'historique git conserve le passé.
+L'arbre contient le présent du domaine : `llms.txt` (source unique, copié dans `www/` au build), `skills/discovery/SKILL.md`, `schemas/event.schema.json`, `examples/`, `www/` (racine servie par Pages sur outdoor.nicolasjouanno.com : landing, robots.txt, sitemap), `docs/`, `LICENSE`, `LICENSE-CONTENT`. Pas de code d'application, pas d'inventaire d'événements, pas de récit d'historique dans les fichiers : l'historique git conserve le passé.
 
 ## Conventions
 
