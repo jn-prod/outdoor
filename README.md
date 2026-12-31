@@ -8,7 +8,8 @@ Registre de l'écosystème : https://agents.nicolasjouanno.com/llms.txt
 
 ## Contenu
 
-- `llms.txt` — point d'entrée pour un agent qui ne lit qu'une URL.
+- `llms.txt` — point d'entrée pour un agent qui ne lit qu'une URL, source unique à la racine, copié dans `www/` au build et servi sur https://outdoor.nicolasjouanno.com/llms.txt.
+- `www/` — racine servie par Pages : landing, robots.txt, sitemap.
 - `skills/discovery/SKILL.md` — skill `discovery`, procédure complète : critères par discipline et zone, familles de sources, normalisation, déduplication, états de vérification, pièges par discipline, restitution.
 - `schemas/event.schema.json` — schéma v0.2.0 d'une réponse de découverte complète.
 - `schemas/event-fixtures.schema.json` — schéma de validation des fixtures d'événements isolés, référencé au `$defs.event` du schéma principal.
