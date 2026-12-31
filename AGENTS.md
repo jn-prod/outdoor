@@ -4,11 +4,11 @@ Repo du domaine événements de l'écosystème agentique de Nicolas Jouanno, ré
 
 ## Présent uniquement
 
-L'arbre contient le présent du domaine : `llms.txt`, `skills/vtt-discovery/SKILL.md`, `schemas/event.schema.json`, `examples/`, `docs/`, `LICENSE`, `LICENSE-CONTENT`. Pas de code d'application, pas d'inventaire d'événements, pas de récit d'historique dans les fichiers : l'historique git conserve le passé.
+L'arbre contient le présent du domaine : `llms.txt`, `skills/discovery/SKILL.md`, `schemas/event.schema.json`, `examples/`, `docs/`, `LICENSE`, `LICENSE-CONTENT`. Pas de code d'application, pas d'inventaire d'événements, pas de récit d'historique dans les fichiers : l'historique git conserve le passé.
 
 ## Conventions
 
-- Les chemins `llms.txt`, `skills/vtt-discovery/SKILL.md`, `schemas/event.schema.json` et `examples/*.json` sont référencés par le registre orchestrator : ne pas les déplacer sans aligner le registre.
+- Les chemins `llms.txt`, `skills/discovery/SKILL.md`, `schemas/event.schema.json` et `examples/*.json` sont référencés par le registre orchestrator : ne pas les déplacer sans aligner le registre.
 - Toute évolution du schéma incrémente sa version et revalide les exemples contre le schéma (JSON Schema draft 2020-12), règle sémantique date ⇒ incertain comprise.
 - Provenance par champ, contradictions exposées, inconnues nommées : aucun champ inventé, aucune distance d'édition précédente transférée.
 - Sources publiques dans leurs conditions : aucun contournement d'anti-bot, aucun login, lecture seule, aucune coordonnée personnelle d'organisateur.

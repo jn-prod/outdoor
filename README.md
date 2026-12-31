@@ -9,7 +9,7 @@ Registre de l'écosystème : https://agents.nicolasjouanno.com/llms.txt
 ## Contenu
 
 - `llms.txt` — point d'entrée pour un agent qui ne lit qu'une URL.
-- `skills/vtt-discovery/SKILL.md` — skill `outdoor-discovery`, procédure complète : critères par discipline et zone, familles de sources, normalisation, déduplication, états de vérification, pièges par discipline, restitution.
+- `skills/discovery/SKILL.md` — skill `discovery`, procédure complète : critères par discipline et zone, familles de sources, normalisation, déduplication, états de vérification, pièges par discipline, restitution.
 - `schemas/event.schema.json` — schéma v0.2.0 d'une réponse de découverte complète.
 - `schemas/event-fixtures.schema.json` — schéma de validation des fixtures d'événements isolés, référencé au `$defs.event` du schéma principal.
 - `examples/` — réponses complètes (Vannes VTT ; France trail, gravel et randonnée) et cas durs, chacun validable par son schéma dédié. Choix documentés dans `docs/schema-choix.md`.

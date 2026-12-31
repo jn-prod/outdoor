@@ -1,9 +1,9 @@
 ---
-name: outdoor-discovery
+name: discovery
 description: Fiabiliser une recherche d'événements outdoor — VTT, trail, gravel, randonnée pédestre — publiés sur des sources publiques distribuées, en France au minimum, selon date, zone, distances, dénivelé et discipline. À utiliser quand l'utilisateur cherche un événement outdoor à venir, prépare un objectif sportif, ou demande « quelles randos / quels trails » autour d'un lieu ou dans une région à une date. Résultats normalisés, sourcés, avec inconnues explicites ; aucune exhaustivité promise.
 ---
 
-# Outdoor Discovery — fiabilisation générique des recherches agentiques
+# Discovery — fiabilisation générique des recherches agentiques
 
 Découvrir des événements outdoor publiés sur des sources distribuées — sites de clubs et d'organisateurs, agendas de fédérations et de comités, sites communaux, offices de tourisme, plateformes d'inscription publiques — avec les outils de recherche web de l'agent hôte. Aucun backend propriétaire, aucun inventaire, aucun calendrier maintenu.
 
